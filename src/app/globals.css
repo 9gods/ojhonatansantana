@@ -1,14 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080808;
+  --foreground: #dedede;
+  --muted-foreground: #8b8b8b;
+  --border: #1f1f1f;
+  --card: linear-gradient(39deg, rgba(5, 5, 5, 1) 0%, rgba(13, 13, 13, 1) 100%);
+  --surface: rgba(9, 9, 9, 0.92);
+  --nav: #020202;
+  --hover-button: #0b0b0b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-nav: var(--nav);
+  --color-hover-button: var(--hover-button);
+  --font-sans: var(--font-host-grotesk);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +34,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-host-grotesk), Arial, Helvetica, sans-serif;
 }
