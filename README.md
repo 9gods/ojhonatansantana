@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="./public/jsnav.svg" alt="Jhonatan Santana logo" width="72" />
+</p>
 
-## Getting Started
+<h1 align="center">Jhonatan Santana • Mente Ativa</h1>
 
-First, run the development server:
+<p align="center">
+  Editorial landing page built with Next.js, Tailwind CSS, and Framer Motion.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Overview
+
+This project is the foundation for Jhonatan Santana's personal website. The homepage is structured to support an editorial hero section with a strong visual direction, subtle motion, and a data layer ready to evolve from mocks to a real API without refactoring the UI.
+
+The project currently includes:
+
+- A responsive navbar with a mobile menu.
+- A componentized hero section with portrait, editorial content, and stats.
+- A dedicated loading state for the `app/` router.
+- A typed contract for hero data.
+- A local `GET /api/hero` endpoint serving mock data until the real API is available.
+
+## Stack
+
+- `Next.js 16`
+- `React 19`
+- `TypeScript`
+- `Tailwind CSS 4`
+- `Framer Motion`
+- `Phosphor Icons`
+- `Biome`
+- `Bun`
+
+## Structure
+
+```text
+src/
+  app/
+    api/hero/route.ts
+    loading.tsx
+    page.tsx
+  components/
+    hero/
+    navbar/
+    ui/
+  lib/hero/
+  types/
+public/
+  guide.png
+  guide-mobile.png
+  jhonatan.png
+  jsnav.svg
+  jsoutline.svg
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun install
+```
 
-## Learn More
+Start the dev server:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bun run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```bash
+bun run dev
+bun run build
+bun run start
+bun run lint
+bun run format
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Hero Data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The hero section uses a central contract defined in `src/types/hero.ts`.
+
+- `src/lib/hero/mock-hero-data.ts` contains the current payload.
+- `src/lib/hero/get-hero-data.ts` centralizes data access.
+- `src/app/api/hero/route.ts` exposes the mock through a local endpoint.
+
+Once the real API is available, the ideal change surface is `get-hero-data.ts` and, if needed, the local route.
+
+## Notes
+
+- The project uses `next/font/google` with `Host Grotesk` and `Geist Mono`.
+- In environments without network access, `build` may fail while fetching those fonts.
+- Local planning files are kept out of version control through `.git/info/exclude`.
