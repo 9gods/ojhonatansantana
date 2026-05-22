@@ -2,7 +2,7 @@
   <img src="./public/jsnav.svg" alt="Jhonatan Santana logo" width="72" />
 </p>
 
-<h1 align="center">Jhonatan Santana • Mente Ativa</h1>
+<h1 align="center">Jhonatan Santana • Mente Ativa [WIP]</h1>
 
 <p align="center">
   Editorial landing page built with Next.js, Tailwind CSS, and Framer Motion.
